@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Questions</title>
+
+</head>
+
+<body>
+
+    <h1>📋 EQ Questions</h1>
+
+    <h3>Scenario</h3>
+
+    <p>{{ scenario }}</p>
+
+    <form action="/submit" method="post">
+
+        <input type="hidden" name="name" value="{{ name }}">
+        <input type="hidden" name="age" value="{{ age }}">
+        <input type="hidden" name="gender" value="{{ gender }}">
+
+        {% for q in questions %}
+
+            <h3>{{ q.q }}</h3>
+
+            <textarea
+                name="{{ q.category }}"
+                rows="5"
+                cols="80"
+                required>
+            </textarea>
+
+            <br><br>
+
+        {% endfor %}
+
+        <button type="submit">
+
+            Submit Assessment
+
+        </button>
+
+    </form>
+
+</body>
+
+</html>

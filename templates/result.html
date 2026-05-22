@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Result</title>
+
+</head>
+
+<body>
+
+    <h1>✅ EQ Result</h1>
+
+    <h2>{{ name }}</h2>
+
+    <h3>
+
+        Overall Score:
+
+        {{ scores.overall }}/100
+
+    </h3>
+
+    <h3>{{ scores.level }}</h3>
+
+    <p>{{ scores.feedback }}</p>
+
+    <h2>Category Scores</h2>
+
+    <ul>
+
+        {% for cat, score in scores.categories.items() %}
+
+            <li>
+
+                {{ cat.replace('_', ' ').title() }}
+
+                :
+
+                {{ score }}
+
+            </li>
+
+        {% endfor %}
+
+    </ul>
+
+    <h2>📊 EQ Chart</h2>
+
+    <img src="/{{ chart_file }}" width="700">
+
+</body>
+
+</html>
